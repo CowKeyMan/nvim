@@ -78,7 +78,7 @@ vim.o.maxmempattern = 5000000
 -- Used to not hide items like bold '*'s in markdown files, or '"'s in JSON files
 vim.g.conceallevel = 0
 
-if (vim.loop.os_uname().sysname == "Windows_NT")
+if (vim.uv.os_uname().sysname == "Windows_NT")
 then
   vim.o.shell='pwsh.exe'
   vim.o.shellxquote = ''

@@ -9,12 +9,12 @@ local function map(mode, lhs, rhs, opts)
     vim.keymap.set(mode, lhs, rhs, options)
 end
 
-if (vim.loop.os_uname().sysname == "Windows_NT")
+if (vim.uv.os_uname().sysname == "Windows_NT")
 then
   vim.keymap.set({"n"}, "<c-t>", ":tab terminal pwsh.exe<CR>a")
   vim.keymap.set({"i"}, "<c-t>", "<ESC>:tab terminal pwsh.exe<CR>a")
   vim.keymap.set("n", "vv", ":e<space>~/AppData/Local/nvim/<CR>")
-elseif (vim.loop.os_uname().sysname == "Linux")
+elseif (vim.uv.os_uname().sysname == "Linux")
 then
   vim.keymap.set({"n"}, "<c-t>", ":tab terminal<CR>a")
   vim.keymap.set({"i"}, "<c-t>", "<ESC>:tab terminal<CR>a")
