@@ -87,3 +87,5 @@ then
   vim.o.shellpipe = '| Out-File -Encoding UTF8 %s'
   vim.o.shellredir = '| Out-File -Encoding UTF8 %s'
 end
+
+vim.g.rust_recommended_style = 0

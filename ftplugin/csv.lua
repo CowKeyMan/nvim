@@ -1,16 +1,16 @@
 vim.g.no_csv_maps = 1
 
 local CsvUnarrange = function()
-  pcall(vim.cmd[[%!python ~/scripts/format_csv.py --compact]])
+  pcall(vim.cmd("%!python " .. vim.fn.stdpath("config") .. "/scripts/format_csv.py --compact"))
 end
 
 local CsvSingleLine = function()
-  pcall(vim.cmd[[%!python ~/scripts/format_csv.py --arrange-lists --single-line-lists]])
+  pcall(vim.cmd("%!python " .. vim.fn.stdpath("config") .. "/scripts/format_csv.py --arrange-lists --single-line-lists"))
 end
 
 local CsvUnarrangeAndArrangeDefault = function()
   CsvUnarrange()
-  pcall(vim.cmd[[%!python ~/scripts/format_csv.py]])
+  pcall(vim.cmd("%!python " .. vim.fn.stdpath("config") .. "/scripts/format_csv.py"))
 end
 
 vim.keymap.set({"n"}, "mf", ":Format<CR>", { buffer=true } )

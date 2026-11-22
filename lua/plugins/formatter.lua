@@ -20,6 +20,9 @@ return {
         terraform = {
           function() return { exe = "terraform", args = { "fmt", "-" }, stdin = true, } end,
         },
+        rust = {
+          require('formatter.filetypes.rust').rustfmt
+        },
         yaml = {
           require('formatter.filetypes.yaml').yamlfmt
         },
@@ -27,7 +30,7 @@ return {
           function() return { exe = "txtpbfmt", stdin = true, } end,
         },
         csv = {
-          function() return { exe = "python", args = { "~/scripts/format_csv.py --arrange-lists"},  stdin = true, } end,
+          function() return { exe = "python", args = { vim.fn.stdpath("config") .. "/scripts/format_csv.py" .. " --arrange-lists"},  stdin = true, } end,
         },
         ["*"] = {
           require("formatter.filetypes.any").substitute_trailing_whitespace

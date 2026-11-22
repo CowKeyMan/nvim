@@ -1,9 +1,20 @@
 require("mason").setup()
 require("mason-lspconfig").setup()
-vim.lsp.enable('clangd')
-vim.lsp.config('clangd', {filetypes = { "c", "cpp", "objc", "objcpp", "cuda" }})
--- vim.lsp.enable('basedpyright')
--- vim.lsp.config('basedpyright', {settings = { basedpyright = { analysis = { typeCheckingMode = "standard", }, }, },})
+-- vim.lsp.enable('clangd')
+-- vim.lsp.config('clangd', {
+--   cmd = {
+--     "clangd",
+--     "--experimental-modules-support",
+--     "--background-index",
+--     "--clang-tidy", -- Optional: enables clang-tidy diagnostics
+--     "--skip-preamble-build",
+--     -- "--log=verbose",
+--     "-j=1",
+--     -- "--pch-storage=memory"
+--   },
+--   filetypes = { "cppm", "c", "cpp", "objc", "objcpp", "cuda" }
+-- })
+vim.lsp.enable('clice')  -- Better C++
 vim.lsp.enable('ruff')
 vim.lsp.enable('ty')
 vim.lsp.enable('terraformls')
@@ -16,6 +27,7 @@ vim.lsp.enable('jdtls')
 -- vim.lsp.enable('csharp_ls')
 vim.lsp.enable('omnisharp')
 vim.lsp.enable('slangd')
+vim.lsp.enable('rust_analyzer')
 
 vim.keymap.set({"n"}, "gh", ":LspClangdSwitchSourceHeader<CR>")
 vim.keymap.set({"i"}, "<c-k>", "<c-x><c-o>")
