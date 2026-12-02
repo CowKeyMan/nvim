@@ -50,4 +50,5 @@ return {
   {
     'Hoffs/omnisharp-extended-lsp.nvim',
   },
+  'lewis6991/gitsigns.nvim',
 }

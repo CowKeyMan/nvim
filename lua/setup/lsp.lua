@@ -17,7 +17,12 @@ require("mason-lspconfig").setup()
 vim.lsp.enable('clice')  -- Better C++
 vim.lsp.enable('ruff')
 vim.lsp.enable('ty')
-vim.lsp.enable('terraformls')
+-- vim.lsp.enable('terraformls')
+vim.lsp.config('tofu_ls', {
+  cmd = {'tofu-ls', 'serve' },
+  filetypes = {'terraform', 'terraform-vars' },
+  root_marks = {'.terraform', '.git' },
+})
 vim.lsp.enable('tflint')
 vim.lsp.enable('yamlls')
 vim.lsp.enable('jsonls')
@@ -25,7 +30,7 @@ vim.lsp.enable('protols')
 vim.lsp.enable('jdtls')
 -- For C#, using omnisharp-extended plugin instead
 -- vim.lsp.enable('csharp_ls')
-vim.lsp.enable('omnisharp')
+vim.lsp.enable('roslyn')
 vim.lsp.enable('slangd')
 vim.lsp.enable('rust_analyzer')
 

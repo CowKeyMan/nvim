@@ -65,3 +65,11 @@ vim.api.nvim_create_autocmd('BufReadPre', {
       vim.o.signcolumn = 'yes'
     end,
 })
+
+vim.api.nvim_create_autocmd({'BufNewFile', 'BufRead'}, {
+  group = vim.api.nvim_create_augroup('BufNewFileMsXml', { clear = true }),
+  pattern = {'*.props', '*.targets', '*.xaml'},
+  callback = function()
+      vim.o.ft = 'xml'
+    end,
+})

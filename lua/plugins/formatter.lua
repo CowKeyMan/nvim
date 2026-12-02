@@ -18,7 +18,7 @@ return {
           -- function() return { exe = "dotnet", args = { "format", "--include", vim.fn.expand('%') }, stdin = false, } end,
         },
         terraform = {
-          function() return { exe = "terraform", args = { "fmt", "-" }, stdin = true, } end,
+          function() return { exe = "tofu", args = { "fmt", "-" }, stdin = true, } end,
         },
         rust = {
           require('formatter.filetypes.rust').rustfmt
