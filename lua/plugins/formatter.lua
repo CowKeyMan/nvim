@@ -21,7 +21,7 @@ return {
           function() return { exe = "tofu", args = { "fmt", "-" }, stdin = true, } end,
         },
         rust = {
-          require('formatter.filetypes.rust').rustfmt
+          function() return { exe = "cargo", args = { "fmt", "--", vim.api.nvim_buf_get_name(0) }, stdin = false, } end,
         },
         yaml = {
           require('formatter.filetypes.yaml').yamlfmt
