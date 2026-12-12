@@ -31,7 +31,12 @@ return {
 				},
 				rust = {
 					function()
-						return { exe = "cargo", args = { "fmt", "--", vim.api.nvim_buf_get_name(0) }, stdin = false }
+						return {
+							exe = "cargo",
+							args = { "fmt", "--", vim.api.nvim_buf_get_name(0) },
+							stdin = false,
+							no_append = true,
+						}
 					end,
 				},
 				yaml = {
@@ -70,6 +75,9 @@ return {
 		vim.keymap.set("n", "mf", function()
 			if vim.bo.filetype == "rust" then
 				vim.cmd("write | FormatWrite")
+				vim.defer_fn(function()
+					vim.cmd("silent edit!")
+				end, 1000) -- waits for cargo fmt to finish
 			else
 				vim.cmd("FormatWrite")
 			end
