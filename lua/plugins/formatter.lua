@@ -1,86 +1,57 @@
 return {
-	"mhartington/formatter.nvim",
-	init = function()
-		require("formatter").setup({
-			logging = true,
-			log_level = vim.log.levels.INFO,
-			filetype = {
-				python = {
-					function()
-						return { exe = "ruff", args = { "check", "--fix", "-q", "-" }, stdin = true }
-					end,
-					function()
-						return { exe = "ruff", args = { "format", "-q", "-" }, stdin = true }
-					end,
-				},
-				cpp = {
-					require("formatter.filetypes.cpp").clangformat,
-					-- function() return { exe = "clang-tidy", args = { "-fix-errors" }, stdin = false, } end,
-				},
-				lua = {
-					require("formatter.filetypes.lua").stylua,
-				},
-				cs = {
-					require("formatter.filetypes.cs").clangformat,
-					-- function() return { exe = "dotnet", args = { "format", "--include", vim.fn.expand('%') }, stdin = false, } end,
-				},
-				terraform = {
-					function()
-						return { exe = "tofu", args = { "fmt", "-" }, stdin = true }
-					end,
-				},
-				rust = {
-					function()
-						return {
-							exe = "cargo",
-							args = { "fmt", "--", vim.api.nvim_buf_get_name(0) },
-							stdin = false,
-							no_append = true,
-						}
-					end,
-				},
-				yaml = {
-					require("formatter.filetypes.yaml").yamlfmt,
-				},
-				pbtxt = {
-					function()
-						return { exe = "txtpbfmt", stdin = true }
-					end,
-				},
-				csv = {
-					function()
-						return {
-							exe = "python",
-							args = { vim.fn.stdpath("config") .. "/scripts/format_csv.py" .. " --arrange-lists" },
-							stdin = true,
-						}
-					end,
-				},
-				["*"] = {
-					require("formatter.filetypes.any").substitute_trailing_whitespace,
-				},
-				json = {
-					function()
-						return { exe = "python", args = { "-m json.tool --indent 2" }, stdin = true }
-					end,
-				},
-				sql = {
-					function()
-						return { exe = "sqlfmt", args = { "-" }, stdin = true }
-					end,
-					-- function() return { exe = "sqlfluff", args = { "fix", vim.api.nvim_buf_get_name(0) },  stdin = false, } end,
-				},
+	"stevearc/conform.nvim",
+	event = { "BufWritePre" },
+	cmd = { "ConformInfo" },
+	keys = {
+		{
+			"mf",
+			function()
+				-- Formats synchronously in-memory (including cargo fmt) and saves cleanly
+				require("conform").format({ async = false, lsp_format = "fallback" })
+				vim.cmd("write")
+			end,
+			mode = "n",
+			desc = "Format buffer and save",
+		},
+	},
+	opts = {
+		log_level = vim.log.levels.INFO,
+
+		-- Map filetypes to built-in or custom formatters
+		formatters_by_ft = {
+			python = { "ruff_fix", "ruff_format" },
+			cpp = { "clang-format" },
+			lua = { "stylua" },
+			cs = { "clang-format" },
+			terraform = { "tofu_fmt" },
+			rust = { "cargo_fmt" },
+			yaml = { "yamlfmt" },
+			pbtxt = { "txtpbfmt" },
+			csv = { "custom_csv" },
+			json = { "python_json" },
+			sql = { "sqlfmt" },
+			-- Runs on all filetypes (replaces formatter.filetypes.any.substitute_trailing_whitespace)
+			["*"] = { "trim_whitespace" },
+		},
+
+		-- Custom formatter definitions for non-standard tools or specific flags
+		formatters = {
+			cargo_fmt = {
+				command = "cargo",
+				-- $FILENAME is automatically replaced by conform with a temporary copy of the buffer
+				args = { "fmt", "--", "$FILENAME" },
+				stdin = false,
 			},
-		})
-		vim.keymap.set("n", "mf", function()
-			if vim.bo.filetype == "rust" then
-				vim.cmd("write | FormatWrite")
-				vim.defer_fn(function()
-					vim.cmd("silent edit!")
-				end, 1000) -- waits for cargo fmt to finish
-			else
-				vim.cmd("FormatWrite")
-			end
-		end, { desc = "Format write (save first in Rust)" })
-	end,
+			custom_csv = {
+				command = "python",
+				args = { vim.fn.stdpath("config") .. "/scripts/format_csv.py", "--arrange-lists" },
+				stdin = true,
+			},
+			python_json = {
+				command = "python",
+				args = { "-m", "json.tool", "--indent", "2" },
+				stdin = true,
+			},
+		},
+	},
 }
